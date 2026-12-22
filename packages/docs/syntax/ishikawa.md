@@ -1,40 +1,47 @@
----
-description: 'Map the causes of a problem as a fishbone (cause-and-effect) diagram, with cause categories branching off a central spine.'
----
+flowchart LR
+    %% ГЛАВНАЯ ПРОБЛЕМА (голова рыбы)
+    P["ПРОБЛЕМА:<br/>Снижение уровня санитарного<br/>состояния в общежитии"]
 
-# Ishikawa diagram (v11.12.3+)
+    %% ВЕТКА 1: ЛЮДИ
+    L1["ЛЮДИ"] --> L1a["Низкая мотивация<br/>Почему? Нет ответственности"]
+    L1 --> L1b["Перегрузка учебой<br/>Почему? Поздно возвращаются"]
+    L1 --> L1c["Слабый контроль<br/>Почему? Мало штата"]
+    L1a --> P
+    L1b --> P
+    L1c --> P
 
-Ishikawa diagrams are used to represent causes of a specific event (or a problem).
-They are also known as fishbone diagrams, herringbone diagrams or cause-and-effect diagrams.
-The diagram resembles a fish skeleton, with the main problem at the head and the causes branching off from the spine.
+    %% ВЕТКА 2: РЕСУРСЫ
+    R1["РЕСУРСЫ"] --> R1a["Нет инвентаря<br/>Почему? Нет бюджета"]
+    R1 --> R1b["Нет расходников<br/>Почему? Нет закупок"]
+    R1 --> R1c["Износ сантехники<br/>Почему? Старый фонд"]
+    R1a --> P
+    R1b --> P
+    R1c --> P
 
-## Syntax
+    %% ВЕТКА 3: ОРГАНИЗАЦИЯ
+    O1["ОРГАНИЗАЦИЯ"] --> O1a["Нет графика уборки<br/>Почему? Нет регламента"]
+    O1 --> O1b["Нет штрафов/поощрений<br/>Почему? Нет в правилах"]
+    O1 --> O1c["Стихийные дежурства<br/>Почему? Нет ответственного"]
+    O1a --> P
+    O1b --> P
+    O1c --> P
 
-Diagrams start with the `ishikawa` keyword (`ishikawa-beta` still works as an alias).
+    %% ВЕТКА 4: ВНЕШНЯЯ СРЕДА
+    E1["СРЕДА / ТЕХНОЛОГИИ"] --> E1a["Отключения воды/света<br/>Почему? Аварии в сетях"]
+    E1 --> E1b["Нет мест для сушки<br/>Почему? Малые площади"]
+    E1 --> E1c["Плохая вентиляция<br/>Почему? Проект здания"]
+    E1a --> P
+    E1b --> P
+    E1c --> P
 
-```mermaid
-ishikawa
-    Blurry Photo
-    Process
-        Out of focus
-        Shutter speed too slow
-        Protective film not removed
-        Beautification filter applied
-    User
-        Shaky hands
-    Equipment
-        LENS
-            Inappropriate lens
-            Damaged lens
-            Dirty lens
-        SENSOR
-            Damaged sensor
-            Dirty sensor
-    Environment
-        Subject moved too quickly
-        Too dark
-```
+    %% ВЫВОДЫ (отдельный блок)
+    C["КРАТКИЕ ВЫВОДЫ:<br/>Критичные причины — отсутствие регламента дежурств и нехватка инвентаря.<br/>Предложения: памятка жильца с графиком дежурств, прозрачный бюджет на инвентарь,<br/>еженедельный обход старосты, поощрение чистых комнат."]
+    P --> C
 
-- The first line is the event (problem) of the diagram.
-- Subsequent lines are causes of the event.
-- "Fishbone" structure is indicated by indentation.
+    %% Стили
+    style P fill:#f39c12,stroke:#2c3e50,stroke-width:3px,color:#fff,font-weight:bold
+    style L1 fill:#d6eaf8,stroke:#1a5276,stroke-width:2px
+    style R1 fill:#d6eaf8,stroke:#1a5276,stroke-width:2px
+    style O1 fill:#d6eaf8,stroke:#1a5276,stroke-width:2px
+    style E1 fill:#d6eaf8,stroke:#1a5276,stroke-width:2px
+    style C fill:#f0f7ff,stroke:#1a5276,stroke-width:1px
